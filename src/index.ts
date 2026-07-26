@@ -3,6 +3,8 @@ export {
   resolveResponseGoalConfig,
   validateResponseGoalConfig,
 } from "./config.js";
+export { buildContract } from "./contract.js";
+export { selectGoal } from "./goal.js";
 export type {
   BuildContractOptions,
   Enforcement,

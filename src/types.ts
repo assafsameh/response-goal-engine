@@ -68,7 +68,7 @@ export type ResponseGoal = Readonly<{
   decision: string;
 }>;
 export type TokenCounter = (value: string) => number;
-export type BuildContractOptions = { tokenCounter?: TokenCounter };
+export type BuildContractOptions = Readonly<{ tokenCounter?: TokenCounter }>;
 export type OutputContract = Readonly<{
   goal: ResponseGoal;
   format: ResponseFormat;
