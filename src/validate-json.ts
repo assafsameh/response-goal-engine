@@ -11,12 +11,21 @@ export function validateJsonResponse(output: string, contract: OutputContract): 
   }
 
   const response = isRecord(parsed) ? parsed : undefined;
-  return contract.required.flatMap((rule) => validateRequiredField(response, rule));
+  return [
+    ...contract.required.flatMap((rule) => validateConfiguredField(response, rule, true)),
+    ...contract.optional.flatMap((rule) => validateConfiguredField(response, rule, false)),
+  ];
 }
 
-function validateRequiredField(response: JsonRecord | undefined, rule: SectionRule): ValidationFinding[] {
+function validateConfiguredField(
+  response: JsonRecord | undefined,
+  rule: SectionRule,
+  required: boolean,
+): ValidationFinding[] {
   if (response === undefined || !Object.hasOwn(response, rule.key)) {
-    return [finding("MISSING_REQUIRED_SECTION", `Required field '${rule.key}' is missing.`, rule.key)];
+    return required
+      ? [finding("MISSING_REQUIRED_SECTION", `Required field '${rule.key}' is missing.`, rule.key)]
+      : [];
   }
 
   const value = response[rule.key];

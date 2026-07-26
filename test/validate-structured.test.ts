@@ -64,6 +64,28 @@ describe("strict structured response validation", () => {
     );
   });
 
+  it("validates the configured type of a present optional JSON field", () => {
+    const result = validateResponse(
+      '{"status":"approved","verification":["passed"],"notes":42}',
+      { ...jsonContract, optional: [{ key: "notes", valueType: "string" }] },
+    );
+
+    expect(result.errors).toContainEqual(
+      expect.objectContaining({ code: "INVALID_FIELD_TYPE", location: "notes" }),
+    );
+  });
+
+  it("validates non-empty content of a present optional JSON field", () => {
+    const result = validateResponse(
+      '{"status":"approved","verification":["passed"],"notes":""}',
+      { ...jsonContract, optional: [{ key: "notes", valueType: "string" }] },
+    );
+
+    expect(result.errors).toContainEqual(
+      expect.objectContaining({ code: "EMPTY_REQUIRED_CONTENT", location: "notes" }),
+    );
+  });
+
   it("rejects unknown Markdown headings and missing required headings", () => {
     const result = validateResponse("## Status\nComplete\n\n## Extra\nValue", markdownContract);
 
