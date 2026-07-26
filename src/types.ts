@@ -61,6 +61,7 @@ export type ResponseGoalConfig = {
   consumers?: Readonly<Record<string, { decision?: string }>>;
   taskTypes?: Readonly<Record<string, TaskTypePolicy>>;
 };
+export type ResponseGoalConfigSource = ResponseGoalConfig | undefined;
 export type ResponseGoal = Readonly<{
   taskType: string;
   consumer: string;

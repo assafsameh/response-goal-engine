@@ -1,4 +1,8 @@
 export type { EngineError, Result } from "./errors.js";
+export {
+  resolveResponseGoalConfig,
+  validateResponseGoalConfig,
+} from "./config.js";
 export type {
   BuildContractOptions,
   Enforcement,
@@ -9,6 +13,7 @@ export type {
   ResponseFormat,
   ResponseGoal,
   ResponseGoalConfig,
+  ResponseGoalConfigSource,
   SectionRule,
   TaskContext,
   TaskTypePolicy,
