@@ -5,6 +5,8 @@ export {
 } from "./config.js";
 export { buildContract } from "./contract.js";
 export { selectGoal } from "./goal.js";
+export { augmentPrompt } from "./prompt.js";
+export { approximateTokenCount } from "./token.js";
 export type {
   BuildContractOptions,
   Enforcement,
