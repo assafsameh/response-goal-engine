@@ -186,13 +186,19 @@ Expected: FAIL because `package.json`, Vitest, and `src/types.ts` do not exist.
 
 Create `package.json` with `type: "module"`, scripts `test: "vitest"`, `test:run: "vitest run"`, and `build: "tsc -p tsconfig.json"`; add `typescript` and `vitest` as development dependencies. Create strict `tsconfig.json` targeting ES2022 with declaration output. Implement the exact types above in `src/types.ts`, plus `Result` and `EngineError` in `src/errors.ts`.
 
-- [ ] **Step 4: Run the type test and compiler**
+- [ ] **Step 4: Install declared dependencies**
+
+Run: `npm install`
+
+Expected: the lockfile is created and the declared TypeScript and Vitest dependencies are available locally.
+
+- [ ] **Step 5: Run the type test and compiler**
 
 Run: `npm test -- --run test/types.test.ts && npm run build`
 
 Expected: PASS, with strict compilation and generated declarations.
 
-- [ ] **Step 5: Commit the bootstrap**
+- [ ] **Step 6: Commit the bootstrap**
 
 ```bash
 git add package.json package-lock.json tsconfig.json src/types.ts src/errors.ts test/types.test.ts
