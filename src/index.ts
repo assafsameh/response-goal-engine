@@ -7,6 +7,9 @@ export { buildContract } from "./contract.js";
 export { selectGoal } from "./goal.js";
 export { augmentPrompt } from "./prompt.js";
 export { approximateTokenCount } from "./token.js";
+export { validateResponse } from "./validate.js";
+export { validateJsonResponse } from "./validate-json.js";
+export { validateMarkdownResponse } from "./validate-markdown.js";
 export type {
   BuildContractOptions,
   Enforcement,
