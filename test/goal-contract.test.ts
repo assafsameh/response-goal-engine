@@ -52,6 +52,19 @@ describe("immutable output contracts", () => {
     ).toMatchObject({ ok: false, error: { code: "CONTRADICTORY_CONTRACT" } });
   });
 
+  it("rejects a required heading listed as prohibited after normalization", () => {
+    expect(
+      buildContract(goal, {
+        taskTypes: {
+          review: {
+            required: [{ key: "summary", heading: "## Findings" }],
+            prohibited: ["  findings  "],
+          },
+        },
+      }),
+    ).toMatchObject({ ok: false, error: { code: "CONTRADICTORY_CONTRACT" } });
+  });
+
   it("rejects duplicate normalized Markdown headings", () => {
     expect(
       buildContract(goal, {
@@ -63,6 +76,15 @@ describe("immutable output contracts", () => {
             ],
           },
         },
+      }),
+    ).toMatchObject({ ok: false, error: { code: "CONTRADICTORY_CONTRACT" } });
+  });
+
+  it("rejects a fully merged soft token target above the hard ceiling", () => {
+    expect(
+      buildContract(goal, {
+        defaults: { softTargetTokens: 200 },
+        taskTypes: { review: { hardCeilingTokens: 100 } },
       }),
     ).toMatchObject({ ok: false, error: { code: "CONTRADICTORY_CONTRACT" } });
   });

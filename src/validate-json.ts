@@ -33,13 +33,13 @@ function validateConfiguredField(
     return [
       finding(
         "INVALID_FIELD_TYPE",
-        `Required field '${rule.key}' must be a ${rule.valueType}.`,
+        `Field '${rule.key}' must be a ${rule.valueType}.`,
         rule.key,
       ),
     ];
   }
   if (isEmpty(value)) {
-    return [finding("EMPTY_REQUIRED_CONTENT", `Required field '${rule.key}' is empty.`, rule.key)];
+    return [finding("EMPTY_REQUIRED_CONTENT", `Field '${rule.key}' is empty.`, rule.key)];
   }
   return [];
 }

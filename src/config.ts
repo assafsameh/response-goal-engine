@@ -1,9 +1,25 @@
 import type { EngineError, Result } from "./errors.js";
-import type { Enforcement, ResponseFormat, ResponseGoalConfig, SectionRule } from "./types.js";
+import type {
+  Enforcement,
+  EnforcementPolicy,
+  ResponseFormat,
+  ResponseGoalConfig,
+  SectionRule,
+} from "./types.js";
 
 type UnknownRecord = Record<string, unknown>;
 const FORMATS: readonly ResponseFormat[] = ["json", "markdown", "lenient-text"];
 const ENFORCEMENTS: readonly Enforcement[] = ["error", "warning"];
+const ENFORCEMENT_REASON_CODES: ReadonlySet<string> = new Set([
+  "MALFORMED_JSON",
+  "INVALID_FIELD_TYPE",
+  "MISSING_REQUIRED_SECTION",
+  "EMPTY_REQUIRED_CONTENT",
+  "MISSING_COMPLETION_RULE",
+  "PROHIBITED_CONTENT",
+  "UNKNOWN_MARKDOWN_HEADING",
+  "HARD_CEILING_EXCEEDED",
+] satisfies readonly (keyof EnforcementPolicy)[]);
 const VALUE_TYPES = ["string", "array", "object", "boolean", "number"] as const;
 
 export function resolveResponseGoalConfig(defaults?: ResponseGoalConfig, fileConfig?: ResponseGoalConfig, overrides?: ResponseGoalConfig): Result<ResponseGoalConfig, EngineError> {
@@ -88,7 +104,8 @@ function validatePolicy(value: unknown, location: string): Result<ResponseGoalCo
   if (value.enforcement !== undefined) {
     if (!isPlainObject(value.enforcement)) return invalidConfig(`${location}.enforcement`, "Enforcement must be a plain object.");
     for (const [reason, enforcement] of Object.entries(value.enforcement)) {
-      if (!isNonEmptyString(reason) || !ENFORCEMENTS.includes(enforcement as Enforcement)) return invalidConfig(`${location}.enforcement.${reason}`, "Enforcement must be error or warning.");
+      if (!ENFORCEMENT_REASON_CODES.has(reason)) return invalidConfig(`${location}.enforcement.${reason}`, "Enforcement reason code is not supported.");
+      if (!ENFORCEMENTS.includes(enforcement as Enforcement)) return invalidConfig(`${location}.enforcement.${reason}`, "Enforcement must be error or warning.");
     }
   }
   return undefined;

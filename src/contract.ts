@@ -29,6 +29,13 @@ export function buildContract(
   const prohibited = policy.prohibited ?? [];
   const contradiction = findContradiction(required, optional, prohibited);
   if (contradiction) return contradictory(contradiction);
+  if (
+    policy.softTargetTokens !== undefined
+    && policy.hardCeilingTokens !== undefined
+    && policy.softTargetTokens > policy.hardCeilingTokens
+  ) {
+    return contradictory("Soft token target cannot exceed the hard token ceiling.");
+  }
 
   return {
     ok: true,
@@ -64,24 +71,34 @@ function findContradiction(
   optional: readonly SectionRule[],
   prohibited: readonly string[],
 ): string | undefined {
-  const prohibitedKeys = new Set(prohibited.map(normalizeKey));
+  const prohibitedNames = new Set(prohibited.map(normalizeHeading));
   const requiredKeys = new Set<string>();
   const headings = new Set<string>();
 
   for (const rule of required) {
     const key = normalizeKey(rule.key);
-    if (prohibitedKeys.has(key)) return `Required section '${rule.key}' is prohibited.`;
+    if (prohibitedNames.has(normalizeHeading(rule.key))) {
+      return `Required section '${rule.key}' is prohibited.`;
+    }
     if (requiredKeys.has(key)) return `Required section '${rule.key}' is duplicated.`;
     requiredKeys.add(key);
     const heading = normalizeHeading(rule.heading ?? rule.key);
+    if (prohibitedNames.has(heading)) {
+      return `Required heading '${rule.heading ?? rule.key}' is prohibited.`;
+    }
     if (headings.has(heading)) return `Markdown heading '${rule.heading ?? rule.key}' is duplicated.`;
     headings.add(heading);
   }
 
   for (const rule of optional) {
     const key = normalizeKey(rule.key);
-    if (prohibitedKeys.has(key)) return `Optional section '${rule.key}' is prohibited.`;
+    if (prohibitedNames.has(normalizeHeading(rule.key))) {
+      return `Optional section '${rule.key}' is prohibited.`;
+    }
     const heading = normalizeHeading(rule.heading ?? rule.key);
+    if (prohibitedNames.has(heading)) {
+      return `Optional heading '${rule.heading ?? rule.key}' is prohibited.`;
+    }
     if (headings.has(heading)) return `Markdown heading '${rule.heading ?? rule.key}' is duplicated.`;
     headings.add(heading);
   }

@@ -47,6 +47,22 @@ describe("strict structured response validation", () => {
     });
   });
 
+  it("ignores ATX-looking headings inside fenced Markdown code", () => {
+    const output = [
+      "## Status",
+      "Complete",
+      "",
+      "## Verification",
+      "```md",
+      "## example heading",
+      "```",
+    ].join("\n");
+
+    expect(validateResponse(output, markdownContract)).toMatchObject({
+      valid: true, complete: true, confidence: "high", errors: [],
+    });
+  });
+
   it("reports missing and empty JSON fields without throwing", () => {
     const result = validateResponse('{"status":"","verification":[]}', jsonContract);
 
@@ -71,7 +87,11 @@ describe("strict structured response validation", () => {
     );
 
     expect(result.errors).toContainEqual(
-      expect.objectContaining({ code: "INVALID_FIELD_TYPE", location: "notes" }),
+      expect.objectContaining({
+        code: "INVALID_FIELD_TYPE",
+        message: "Field 'notes' must be a string.",
+        location: "notes",
+      }),
     );
   });
 
@@ -82,7 +102,11 @@ describe("strict structured response validation", () => {
     );
 
     expect(result.errors).toContainEqual(
-      expect.objectContaining({ code: "EMPTY_REQUIRED_CONTENT", location: "notes" }),
+      expect.objectContaining({
+        code: "EMPTY_REQUIRED_CONTENT",
+        message: "Field 'notes' is empty.",
+        location: "notes",
+      }),
     );
   });
 

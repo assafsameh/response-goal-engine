@@ -87,8 +87,8 @@ undeclared task, consumer, or decision.
 
 Contracts support three explicit formats:
 
-- `json` parses a JSON object and validates configured required and present
-  optional fields, including declared value types.
+- `json` parses the response as JSON and validates configured required and
+  present optional fields on JSON objects, including declared value types.
 - `markdown` recognizes configured ATX headings and requires non-empty content
   for required sections; unconfigured headings are findings.
 - `lenient-text` performs only case-insensitive required-key checks, always

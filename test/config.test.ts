@@ -76,4 +76,21 @@ describe("response goal configuration", () => {
       error: { code: "INVALID_CONFIG", location: "defaults.completion[0]" },
     });
   });
+
+  it.each(["NOT_A_REASON", "SOFT_TARGET_EXCEEDED"])(
+    "returns INVALID_CONFIG for unsupported enforcement reason code %s",
+    (reason) => {
+      expect(
+        validateResponseGoalConfig({
+          defaults: { enforcement: { [reason]: "warning" } as never },
+        }),
+      ).toMatchObject({
+        ok: false,
+        error: {
+          code: "INVALID_CONFIG",
+          location: `defaults.enforcement.${reason}`,
+        },
+      });
+    },
+  );
 });
