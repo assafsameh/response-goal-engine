@@ -9,6 +9,7 @@ export { augmentPrompt } from "./prompt.js";
 export { approximateTokenCount } from "./token.js";
 export { validateResponse } from "./validate.js";
 export { validateJsonResponse } from "./validate-json.js";
+export { validateLenientText } from "./validate-lenient.js";
 export { validateMarkdownResponse } from "./validate-markdown.js";
 export type {
   BuildContractOptions,

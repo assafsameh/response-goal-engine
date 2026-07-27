@@ -1,4 +1,5 @@
 import { validateJsonResponse } from "./validate-json.js";
+import { validateLenientText } from "./validate-lenient.js";
 import { validateMarkdownResponse } from "./validate-markdown.js";
 import type {
   Enforcement,
@@ -9,6 +10,8 @@ import type {
 } from "./types.js";
 
 export function validateResponse(output: string, contract: OutputContract): ValidationResult {
+  if (contract.format === "lenient-text") return validateLenientText(output, contract);
+
   const findings = [
     ...validateStructuredResponse(output, contract),
     ...validateCommonRules(output, contract),
