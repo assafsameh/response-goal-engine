@@ -11,6 +11,9 @@ export { validateResponse } from "./validate.js";
 export { validateJsonResponse } from "./validate-json.js";
 export { validateLenientText } from "./validate-lenient.js";
 export { validateMarkdownResponse } from "./validate-markdown.js";
+
+// File-backed adapters deliberately remain opt-in package subpaths. Keeping
+// them out of this barrel leaves the core entry point provider- and runtime-neutral.
 export type {
   BuildContractOptions,
   Enforcement,
