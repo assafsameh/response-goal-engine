@@ -156,3 +156,7 @@ The core root exports configuration resolution and validation, goal selection,
 contract construction, prompt augmentation, token counting, structured and
 lenient validators, all public types, and `Result`/`EngineError`. Use the
 adapter subpaths above only when loading JSON or YAML files is desired.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
