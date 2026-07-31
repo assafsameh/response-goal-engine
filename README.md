@@ -160,3 +160,5 @@ adapter subpaths above only when loading JSON or YAML files is desired.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Tested on Node.js 22 and 24.
